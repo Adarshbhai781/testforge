@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Route, Switch, useLocation, useRoute } from "wouter";
 import { ArrowLeft, BookOpen, Check, ChevronRight, Clock3, Copy, Database, Eye, FileJson, FileUp, Filter, Gauge, Grid2X2, GraduationCap, LayoutDashboard, Link2, ListChecks, Menu, MoreHorizontal, Pencil, Play, Plus, RefreshCw, Search, Settings2, ShieldCheck, Sparkles, Trash2, Upload, X } from "lucide-react";
 import "./index.css";
+import mathQuestions from "./data/mathQuestions";
 
 type RawQuestion = Record<string, any>;
 type TestRecord = { id: string; name: string; category: string; description: string; duration: number; published: boolean; createdAt: string; questions: RawQuestion[]; source: "demo" | "json"; };
 type AnswerMap = Record<number, number | undefined>;
 
-const STORAGE_KEY = "testforge-tests-v1";
+const STORAGE_KEY = "testforge-tests-v2";
 const SAMPLE_URL = "https://appx-content-v2.classx.co.in/test_title_question/mathsdpsirofficial_db/25/25_questions0.9766575792720342.json";
 const categories = ["All subjects", "Mathematics", "General Knowledge", "Science", "Hindi", "Reasoning"];
 
@@ -33,6 +34,8 @@ const demoQuestions = (subject: string): RawQuestion[] => {
 };
 
 const seedTests: TestRecord[] = [
+  { id: "baby-math", name: "Baby Math", category: "Mathematics", description: "30-question Mathematics practice set imported from the supplied JSON question bank.", duration: 20, published: true, createdAt: "2026-10-17T07:00:00.000Z", questions: mathQuestions, source: "json" },
+  { id: "solu-math", name: "Solu Math", category: "Mathematics", description: "30-question Mathematics practice set with the original HTML, images and solutions preserved.", duration: 20, published: true, createdAt: "2026-10-17T07:05:00.000Z", questions: mathQuestions, source: "json" },
   { id: "demo-math", name: "Mathematics Practice Set 01", category: "Mathematics", description: "Algebra, arithmetic and Hindi-English mixed practice questions.", duration: 20, published: true, createdAt: "2026-10-16T10:00:00.000Z", questions: demoQuestions("Mathematics"), source: "demo" },
   { id: "demo-gk", name: "General Knowledge Sprint", category: "General Knowledge", description: "Quick GK revision for competitive exam preparation.", duration: 10, published: true, createdAt: "2026-10-15T08:00:00.000Z", questions: demoQuestions("General Knowledge"), source: "demo" },
   { id: "demo-science", name: "Science Foundation", category: "Science", description: "Core concepts from physics, chemistry and biology.", duration: 12, published: false, createdAt: "2026-10-14T07:30:00.000Z", questions: demoQuestions("Science"), source: "demo" },
@@ -86,6 +89,7 @@ function DownloadIcon(){ return <Upload size={15}/>; }
 
 function AdminPreview({ test }: { test?: TestRecord }) { if (!test) return <AdminShell><EmptyState icon={FileJson} title="Test not found" text="Return to the admin library."/></AdminShell>; return <AdminShell><main className="admin-main"><Link href="/admin" className="back-link"><ArrowLeft size={15}/> Back to library</Link><div className="admin-preview-header"><div><span className="eyebrow">PREVIEW MODE</span><h2>{test.name}</h2><p>{test.category} · {test.questions.length} questions · {test.duration} min</p></div><StatusPill published={test.published}/></div><div className="admin-preview-card panel"><div className="question-toolbar"><span>Question 1 <small>of {test.questions.length}</small></span><span className="marking-label">Preview only</span></div><div className="question-content"><div className="question-text rich-html" dangerouslySetInnerHTML={html(test.questions[0].question)} />{questionOptions(test.questions[0]).map((o, i) => <div className="option-row static" key={i}><span className="option-letter">{String.fromCharCode(65 + i)}</span><span className="rich-html" dangerouslySetInnerHTML={html(o)}/></div>)}<details className="preview-solution"><summary>View imported solution</summary><div className="rich-html" dangerouslySetInnerHTML={html(test.questions[0].solution_text)}/></details></div></div></main></AdminShell>; }
 
-function App() { const { tests, setTests } = useTests(); return <Switch><Route path="/"><StudentHome tests={tests}/></Route><Route path="/test/:id"><StudentTestRouter tests={tests}/></Route><Route path="/admin/import"><AdminImport setTests={setTests}/></Route><Route path="/admin/preview/:id"><AdminPreview test={tests.find(t => t.id === (window.location.pathname.split("/").pop() || ""))}/></Route><Route path="/admin"><AdminOverview tests={tests} setTests={setTests}/></Route><Route><StudentHome tests={tests}/></Route></Switch>; }
-function StudentTestRouter({ tests }: { tests: TestRecord[] }) { const [, params] = useRoute("/test/:id/attempt"); const [, startParams] = useRoute("/test/:id"); const id = params?.id || startParams?.id; const test = tests.find(t => t.id === id); if (!test) return <StudentShell tests={tests}><EmptyState icon={FileJson} title="Test not found" text="This test may have been removed."/></StudentShell>; return params ? <Exam test={test}/> : <StartTest test={test}/>; }
+function App() { const { tests, setTests } = useTests(); return <Switch><Route path="/"><StudentHome tests={tests}/></Route><Route path="/test/:id/attempt"><AttemptRoute tests={tests}/></Route><Route path="/test/:id"><StudentTestRouter tests={tests}/></Route><Route path="/admin/import"><AdminImport setTests={setTests}/></Route><Route path="/admin/preview/:id"><AdminPreview test={tests.find(t => t.id === (window.location.pathname.split("/").pop() || ""))}/></Route><Route path="/admin"><AdminOverview tests={tests} setTests={setTests}/></Route><Route><StudentHome tests={tests}/></Route></Switch>; }
+function AttemptRoute({ tests }: { tests: TestRecord[] }) { const [, params] = useRoute("/test/:id/attempt"); const test = tests.find(t => t.id === params?.id); if (!test) return <StudentShell tests={tests}><EmptyState icon={FileJson} title="Test not found" text="This test may have been removed."/></StudentShell>; return <Exam test={test}/>; }
+function StudentTestRouter({ tests }: { tests: TestRecord[] }) { const [, params] = useRoute("/test/:id"); const test = tests.find(t => t.id === params?.id); if (!test) return <StudentShell tests={tests}><EmptyState icon={FileJson} title="Test not found" text="This test may have been removed."/></StudentShell>; return <StartTest test={test}/>; }
 export default App;

@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Student Tests"},{"path":"/test/:id","title":"Take Test"},{"path":"/admin","title":"Admin Dashboard"},{"path":"/admin/import","title":"Import Test"},{"path":"/admin/preview/:id","title":"Preview Test"}]}
+{"routes":[{"path":"/","title":"Student Tests"},{"path":"/test/:id","title":"Test Details"},{"path":"/test/:id/attempt","title":"Live CBT Test"},{"path":"/admin","title":"Admin Dashboard"},{"path":"/admin/import","title":"Import Test"},{"path":"/admin/preview/:id","title":"Preview Test"}]}
