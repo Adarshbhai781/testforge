@@ -42,8 +42,6 @@ const demoQuestions = (subject: string): RawQuestion[] => {
 };
 
 const seedTests: TestRecord[] = [
-  { id: "baby-math", name: "Baby Math", category: "Mathematics", description: "30-question Mathematics practice set imported from the supplied JSON question bank.", duration: 20, published: true, createdAt: "2026-10-17T07:00:00.000Z", questions: mathQuestions, source: "json" },
-  { id: "solu-math", name: "Solu Math", category: "Mathematics", description: "30-question Mathematics practice set with the original HTML, images and solutions preserved.", duration: 20, published: true, createdAt: "2026-10-17T07:05:00.000Z", questions: mathQuestions, source: "json" },
   { id: "demo-math", name: "Mathematics Practice Set 01", category: "Mathematics", description: "Algebra, arithmetic and Hindi-English mixed practice questions.", duration: 20, published: true, createdAt: "2026-10-16T10:00:00.000Z", questions: demoQuestions("Mathematics"), source: "demo" },
   { id: "demo-gk", name: "General Knowledge Sprint", category: "General Knowledge", description: "Quick GK revision for competitive exam preparation.", duration: 10, published: true, createdAt: "2026-10-15T08:00:00.000Z", questions: demoQuestions("General Knowledge"), source: "demo" },
   { id: "demo-science", name: "Science Foundation", category: "Science", description: "Core concepts from physics, chemistry and biology.", duration: 12, published: false, createdAt: "2026-10-14T07:30:00.000Z", questions: demoQuestions("Science"), source: "demo" },
