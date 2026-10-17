@@ -48,7 +48,8 @@ const seedTests: TestRecord[] = [
 ];
 
 function useTests() {
-  const [tests, setTests] = useState<TestRecord[]>(() => { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!Array.isArray(saved)) return seedTests; return seedTests.reduce((list, seed) => { const match = list.find(t => t.name === seed.name); if (match) { match.id = seed.id; match.questions = seed.questions; match.category = seed.category; match.published = true; } else list.unshift(seed); return list; }, [...saved] as TestRecord[]); } catch { return seedTests; } });
+  const [tests, setTests] = useState<TestRecord[]>(() => { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!Array.isArray(saved)) return seedTests; const removed = new Set(["baby-math", "solu-math"]); return seedTests.reduce((list, seed) => { const match = list.find(t => t.name === seed.name); if (match) { match.id = seed.id; match.questions = seed.questions; match.category = seed.category; match.published = true; } else list.unshift(seed); return list; }, saved.filter((t: TestRecord) => !removed.has(t.id)) as TestRecord[]); } catch { return seedTests; } 
+});
   useEffect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(tests)), [tests]);
   return { tests, setTests };
 }
