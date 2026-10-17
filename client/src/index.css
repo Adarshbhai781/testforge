@@ -13,4 +13,5 @@
 @media(max-width:900px){.folder-grid{grid-template-columns:repeat(2,1fr)}.folder-tests .test-grid{grid-template-columns:repeat(2,1fr)}.folder-admin-create{flex-wrap:wrap}.folder-admin-create input{min-width:180px}.admin-folder-row small{margin-right:10px}}
 @media(max-width:640px){.student-app .topbar{height:57px}.student-app .student-nav,.student-app .topbar-actions{display:none}.folder-home{padding:26px 14px 45px}.folder-head h1{font-size:27px}.folder-grid{grid-template-columns:1fr 1fr;gap:9px}.folder-card{min-height:125px;padding:16px 14px}.folder-card strong{font-size:14px}.folder-card small{font-size:9px}.folder-tests .test-grid{grid-template-columns:1fr}.folder-admin-create{display:grid;grid-template-columns:1fr;padding:0 15px 15px}.admin-folder-row{padding-left:15px!important}.admin-folder-row small{display:none}.new-folder-inline{display:grid;grid-template-columns:1fr}.folder-select-label{margin-top:14px}}
 /* Keep the student and admin surfaces free of hosting-provider chrome. */
+/* deploy-marker: remove-hosting-badge */
 #nl-badge{display:none!important}
