@@ -1,1 +1,9 @@
+[build]
+  command = "pnpm install --frozen-lockfile && pnpm build:static"
+  publish = "dist/public"
 
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  
